@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SlimeStone</title>
+<meta name="description" content="The GitHub home of SlimeStone. Throw the slime, knock down the name, see the repos.">
+<meta property="og:title" content="SlimeStone">
+<meta property="og:description" content="Throw the slime, knock down the name, see the repos.">
+<meta name="theme-color" content="#7a60da">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' rx='1.4' fill='%231f1633'/%3E%3Cpath fill='%23c8f135' d='M2 1h3v2H2zM1 3h1v1H1zM5 3h1v1H5zM3 3h1v2H3zM1 5h2v1H1zM4 5h2v1H4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--violet:#7a60da;--plum:#1f1633;--plum2:#2e2249;--stone:#d6cdec;--ink:#1f1633;--slime:#c8f135;--slime-d:#8fc01a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--plum);color:#f3effc;font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--slime);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}
+p{margin:0;max-width:62ch}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+
+/* scene */
+.hero{position:relative;height:100svh;min-height:540px;max-height:1000px;background:var(--violet);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-select:none;user-select:none}
+#scene:focus-visible{outline-offset:-5px}
+.hero h1{position:absolute;left:5vw;bottom:190px;font-size:clamp(52px,12vw,150px);color:var(--stone)}
+.live h1{width:1px;height:1px;bottom:auto;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:flex-end;gap:4px;padding:14px max(5vw,16px);pointer-events:none}
+nav a{pointer-events:auto;padding:10px 14px;font-weight:700;color:#fff;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.bar{position:absolute;left:0;right:0;bottom:0;height:120px;padding:0 max(5vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px 28px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar p{font-weight:600}
+.tools{display:flex;align-items:center;gap:6px}
+button{font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;border:0;min-height:44px}
+#restack{background:var(--slime);color:var(--ink);border-radius:12px;padding:0 20px;margin-left:10px;white-space:nowrap}
+#restack:hover{filter:brightness(1.08)}
+.dye{width:44px;background:none;padding:0;display:grid;place-items:center}
+.dye::before{content:"";width:26px;height:24px;border-radius:50% 50% 42% 42%;background:var(--c)}
+.dye[aria-pressed=true]::before{box-shadow:0 0 0 3px var(--plum),0 0 0 6px #fff}
+
+/* who */
+.who .in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.who svg{width:100%;display:block}
+.who p{font-size:clamp(18px,1.7vw,21px);margin-top:18px;color:#d9d0ee}
+.go{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:0 24px;border-radius:14px;background:var(--slime);color:var(--ink);font-weight:700;text-decoration:none}
+.go:hover{filter:brightness(1.08)}
+
+/* repos */
+.repos{background:var(--slime);color:var(--ink)}
+.repos :focus-visible{outline-color:var(--ink)}
+.repos .lead{margin-top:12px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+.slab{display:flex;flex-direction:column;min-height:190px;padding:24px;border-radius:18px 24px 16px 22px;background:var(--plum);color:#f3effc;text-decoration:none;transition:transform .18s}
+.slab:hover{transform:translateY(-5px) rotate(-.6deg)}
+.slab h3{font-size:22px;overflow-wrap:anywhere}
+.slab p{margin:10px 0 20px;color:#d9d0ee}
+.slab small{margin-top:auto;font-size:15px;font-weight:600;color:var(--slime)}
+.empty{display:block;width:100%;margin-top:28px}
+.drip{display:block;width:100%;height:clamp(60px,9vw,130px);fill:var(--slime);background:var(--violet);margin-top:-1px}
+
+footer{background:var(--violet);padding:28px max(5vw,16px);font-weight:600;color:#fff}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ .hero{height:min(100svh,680px)}
+ .bar{height:150px;flex-direction:column;justify-content:center;align-items:flex-start}
+ .tools{width:100%}#restack{margin-left:auto}
+ .who .in{grid-template-columns:1fr}.who svg{max-width:210px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slab{transition:none}.slab:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <canvas id="scene" tabindex="0" role="img" aria-label="Stone blocks spelling SlimeStone, and a slime you can throw at them. Arrow keys make it hop."></canvas>
+  <h1>SlimeStone</h1>
+  <nav><a href="#repos">Repos</a><a href="https://github.com/SlimeStone">GitHub</a></nav>
+  <div class="bar">
+    <p id="hint" aria-live="polite">Grab the slime. Throw it at my name.</p>
+    <div class="tools">
+      <span id="dyes" role="group" aria-label="Slime colour" style="display:flex"></span>
+      <button id="restack">Restack</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band who"><div class="in">
+  <svg viewBox="0 0 320 340" role="img" aria-label="SlimeStone's GitHub identicon carved into a stone tablet">
+    <path d="M30 34Q34 12 60 12L262 6Q292 6 296 34L310 296Q310 326 280 328L44 334Q14 334 14 304Z" fill="#8f80b8"/>
+    <path d="M30 28Q34 6 60 6L258 2Q286 2 290 30L300 282Q300 308 274 310L44 316Q18 316 18 290Z" fill="#d6cdec"/>
+    <path d="M290 30L300 282Q300 308 274 310L44 316Q18 316 18 290L19 270Q150 300 230 240Q290 180 290 30Z" fill="#bdb0dc"/>
+    <path d="M22 200L52 214L46 236L72 252M292 92L266 100L258 84" fill="none" stroke="#8f80b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <g id="rune"></g>
+  </svg>
+  <div>
+    <h2 id="name">Patel Shlok Hasmukhkumar</h2>
+    <p id="bio" hidden></p>
+    <p><span id="place">Gachibowli, Hyderabad</span>. On GitHub as SlimeStone since September 2026.</p>
+    <a class="go" href="https://github.com/SlimeStone">Follow on GitHub</a>
+  </div>
+</div></section>
+
+<section class="band repos" id="repos"><div class="in">
+  <h2>Repos</h2>
+  <p class="lead" id="repolead">Nothing public yet. The first one will land right here.</p>
+  <div class="grid" id="grid" hidden></div>
+  <svg class="empty" id="empty" viewBox="0 0 1200 230" aria-hidden="true">
+    <ellipse cx="600" cy="212" rx="590" ry="16" fill="var(--slime-d)"/>
+    <path d="M40 212Q24 120 110 92L250 70Q340 74 352 150L360 212Z" fill="#1f1633"/><path d="M110 92L250 70Q300 72 326 98L190 122Z" fill="#4a3a72"/>
+    <path d="M430 212Q420 60 520 36L690 22Q776 40 780 130L786 212Z" fill="#1f1633"/><path d="M520 36L690 22Q738 32 760 62L590 88Z" fill="#4a3a72"/>
+    <path d="M860 212Q858 130 930 108L1070 92Q1150 104 1160 212Z" fill="#1f1633"/><path d="M930 108L1070 92Q1110 98 1134 126L990 142Z" fill="#4a3a72"/>
+    <g fill="none" stroke="#7a60da" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M575 128L545 154L575 180M645 128L675 154L645 180M622 120L598 188"/></g>
+  </svg>
+</div></section>
+<svg class="drip" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V30C1180 30 1176 74 1150 74S1122 34 1090 34S1050 112 1018 112S990 40 950 40S912 62 886 62S850 28 806 28S770 128 734 128S700 44 660 44S620 80 590 80S556 32 510 32S470 98 440 98S404 36 362 36S322 58 296 58S262 30 222 30S184 118 150 118S116 42 80 42S40 66 0 66Z"/></svg>
+
+</main>
+<footer><div class="in"><a href="https://github.com/SlimeStone">github.com/SlimeStone</a><a href="#hero">Back to the slime</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), USER='SlimeStone';
+const RUNE=['01110','01110','10101','00100','11011'];   // the GitHub identicon
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- identicon tablet ---------- */
+$('rune').innerHTML=RUNE.map((r,y)=>[...r].map((c,x)=>c=='1'?
+ `<rect x="${64+x*38}" y="${64+y*38}" width="39" height="39" fill="#fff"/>`:'').join('')).join('')+
+ RUNE.map((r,y)=>[...r].map((c,x)=>c=='1'?`<rect x="${61+x*38}" y="${61+y*38}" width="39" height="39" fill="#5b43b4"/>`:'').join('')).join('');
+
+/* ---------- live GitHub data ---------- */
+const get=async p=>{
+  const k='gh:'+p; try{const c=JSON.parse(sessionStorage[k]);if(Date.now()-c.t<6e5)return c.d}catch{}
+  const r=await fetch('https://api.github.com/users/'+USER+p); if(!r.ok)throw r.status;
+  const d=await r.json(); try{sessionStorage[k]=JSON.stringify({t:Date.now(),d})}catch{} return d;
+};
+const el=(t,txt,kids=[])=>{const e=document.createElement(t);if(txt)e.textContent=txt;e.append(...kids);return e};
+get('').then(u=>{
+  if(u.name)$('name').textContent=u.name;
+  if(u.location)$('place').textContent=u.location;
+  if(u.bio){$('bio').textContent=u.bio;$('bio').hidden=false}
+}).catch(()=>{});
+get('/repos?sort=pushed&per_page=100').then(all=>{
+  const own=all.filter(r=>!r.fork&&![USER,USER+'.github.io'].some(n=>n.toLowerCase()==r.name.toLowerCase()));
+  if(!own.length)return;
+  $('grid').append(...own.map(r=>{
+    const a=el('a','',[el('h3',r.name),el('p',r.description||''),
+      el('small',[r.language,r.stargazers_count&&r.stargazers_count+(r.stargazers_count==1?' star':' stars'),
+      'updated '+new Date(r.pushed_at).toLocaleDateString('en',{month:'short',year:'numeric'})].filter(Boolean).join(', '))]);
+    a.className='slab';a.href='https://github.com/'+r.full_name;return a}));
+  $('grid').hidden=false;$('empty').remove();$('repolead').textContent='Most recently updated first.';
+}).catch(()=>{$('repolead').textContent='GitHub isn\'t answering right now. The repos are on my profile.'});
+
+/* ---------- slime colours ---------- */
+const DYES=[['Lime','#c8f135','#8fc01a','#efffa6'],['Bubblegum','#ff8fcf','#d9559f','#ffd9ef'],['Lava','#ff9447','#d95f1c','#ffd6a8'],['Ice','#7fe6ff','#36aed0','#dcf9ff']];
+let dye=DYES[0];
+const setDye=i=>{dye=DYES[i]||DYES[0];
+  document.documentElement.style.setProperty('--slime',dye[1]);document.documentElement.style.setProperty('--slime-d',dye[2]);
+  [...$('dyes').children].forEach((b,j)=>b.setAttribute('aria-pressed',DYES[j]==dye));
+  try{localStorage.dye=i}catch{}};
+$('dyes').innerHTML=DYES.map((d,i)=>`<button class="dye" id="dye${i}" aria-label="${d[0]}" title="${d[0]}" style="--c:${d[1]}"></button>`).join('');
+$('dyes').onclick=e=>{const b=e.target.closest('button');if(b)setDye(+b.id.slice(3))};
+let saved=0;try{saved=+localStorage.dye||0}catch{} setDye(saved);
+
+/* ---------- the scene ---------- */
+if(window.Matter){
+const {Engine,Bodies,Body,Composite,Constraint,Events,Vector}=Matter;
+const cv=$('scene'),g=cv.getContext('2d'),hero=$('hero');
+hero.classList.add('live');
+let W,H,GY,U,R,PR,eng,blocks,ring,core,A0,back,drops=[],grab=null,look=null,blink=0,squint=0,t=0,won=false,hopAt=0,touched=0;
+const N=18,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+
+function backdrop(dpr){
+  back=document.createElement('canvas');back.width=W*dpr;back.height=H*dpr;
+  const c=back.getContext('2d');c.scale(dpr,dpr);
+  const s=c.createLinearGradient(0,0,0,GY);s.addColorStop(0,'#6d52d0');s.addColorStop(1,'#a48bf0');c.fillStyle=s;c.fillRect(0,0,W,H);
+  // moon, cratered with the identicon
+  const wide=W>=900,mr=wide?Math.min(GY*.34,W*.2):Math.min(W*.37,GY*.33),mx=wide?W*.25:W*.5,my=wide?GY*.42:GY*.38;
+  c.fillStyle='#b8a4f6';c.beginPath();c.arc(mx,my,mr*1.13,0,7);c.fill();
+  c.save();c.beginPath();c.arc(mx,my,mr,0,7);c.fillStyle='#f1ebff';c.fill();c.clip();
+  c.fillStyle='#d9cdf8';c.beginPath();c.arc(mx,my,mr*1.5,0,Math.PI*2);c.moveTo(mx+mr*.86,my-mr*.2);c.arc(mx-mr*.24,my-mr*.2,mr*1.1,0,Math.PI*2,true);c.fill("evenodd");
+  const q=mr*.24;c.translate(mx-q*2.5,my-q*2.5);
+  RUNE.forEach((r,y)=>[...r].forEach((v,x)=>{if(v=='1'){c.fillStyle='#fff';rr(c,x*q+q*.12,y*q+q*.12,q*.92,q*.92,q*.2);c.fill();c.fillStyle='#bba8ee';rr(c,x*q+q*.04,y*q+q*.04,q*.92,q*.92,q*.2);c.fill()}}));
+  c.restore();
+  // ridges, far to near
+  [['#977de8',.60,.13,2.1,.4],['#694dc6',.76,.10,3.1,2.2],['#48349a',.89,.07,4.3,4.4]].forEach(([col,base,amp,f,ph])=>{
+    c.fillStyle=col;c.beginPath();c.moveTo(0,H);
+    for(let x=0;x<=W+12;x+=12){const u=x/Math.max(W,700)*f*3+ph;
+      c.lineTo(x,GY*(base-amp*(Math.sin(u)*.6+Math.sin(u*2.3+1)*.3+Math.abs(Math.sin(u*1.4))*.5)))}
+    c.lineTo(W,H);c.fill()});
+  // ground
+  c.fillStyle='#1f1633';c.fillRect(0,GY,W,H-GY);c.fillStyle='#4a3a72';c.fillRect(0,GY,W,7);
+  c.fillStyle='#2e2249';for(let i=0;i<W/90;i++){const x=i*97%W+20,y=GY+22+(i*53)%Math.max(20,H-GY-50);rr(c,x,y,26+i*13%34,9,5);c.fill()}
+}
+
+function build(){
+  W=hero.clientWidth;H=hero.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);
+  cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+  GY=H-(innerWidth<=720?150:120);
+  const wide=W>=900;U=Math.floor(wide?Math.min(W*.125,(GY-90)/2.7,180):Math.min(W*.18,150));
+  R=U*(wide?.62:.7);PR=R*.24;
+  backdrop(dpr);
+  eng=Engine.create({positionIterations:10,velocityIterations:8,constraintIterations:4});eng.gravity.scale=.0011*clamp(U/120,.6,1.3);
+  const st={isStatic:true,friction:.9};
+  const x0=wide?W-Math.max(W*.05,16)-5*U:(W-5*U)/2;
+  blocks=[...'SLIMESTONE'].map((ch,i)=>{
+    const b=Bodies.rectangle(x0+(i%5+.5)*U,GY-U*(i<5?1.5:.5),U-3,U-.5,{friction:.65,frictionStatic:1,restitution:.05,density:.0009});
+    b.ch=ch;b.tint=['#d6cdec','#c9bee4','#e0d9f2','#cfc3ea','#dacff0'][(i*7)%5];b.goo=[];b.seed=i;return b});
+  const sx=wide?Math.max(R+30,x0*.5):W*.5,sy=calm?(wide?GY-R-2:GY-2*U-R-2):R+20;
+  const o={density:.0022,friction:.5,frictionAir:.012,restitution:.1,collisionFilter:{group:-1}};
+  ring=[...Array(N)].map((_,i)=>{const a=i/N*Math.PI*2;return Bodies.circle(sx+Math.cos(a)*(R-PR),sy+Math.sin(a)*(R-PR),PR,o)});
+  core=Bodies.circle(sx,sy,R*.45,{...o,density:.003});
+  const links=ring.flatMap((b,i)=>[
+    Constraint.create({bodyA:b,bodyB:ring[(i+1)%N],stiffness:.7,damping:.1}),
+    Constraint.create({bodyA:b,bodyB:core,stiffness:.02,damping:.05})]);
+  A0=area();
+  Composite.add(eng.world,[Bodies.rectangle(W/2,GY+200,W+2000,400,st),Bodies.rectangle(-150,GY-1500,300,5000,st),Bodies.rectangle(W+150,GY-1500,300,5000,st),
+    ...blocks,...ring,core,...links]);
+  Events.on(eng,'beforeUpdate',pressure);Events.on(eng,'collisionStart',hit);Events.on(eng,'collisionActive',e=>{if(e.pairs.some(p=>ring.includes(p.bodyA)||ring.includes(p.bodyB)))touched=t});
+  drops=[];grab=null;won=false;$('hint').textContent='Grab the slime. Throw it at my name.';
+}
+const area=()=>{let a=0;ring.forEach((b,i)=>{const n=ring[(i+1)%N];a+=b.position.x*n.position.y-n.position.x*b.position.y});return Math.abs(a/2)};
+function pressure(){
+  // shape memory: pull every particle toward its place on the best-fitting circle, so no hit can fold the slime for good
+  const all=[core,...ring];let m=0,cx=0,cy=0,vx=0,vy=0,s=0,c=0;
+  all.forEach(b=>{m+=b.mass;cx+=b.position.x*b.mass;cy+=b.position.y*b.mass;vx+=b.velocity.x*b.mass;vy+=b.velocity.y*b.mass});
+  cx/=m;cy/=m;vx/=m;vy/=m;
+  const rest=i=>({x:Math.cos(i/N*Math.PI*2)*(R-PR),y:Math.sin(i/N*Math.PI*2)*(R-PR)});
+  ring.forEach((b,i)=>{const q=rest(i),x=b.position.x-cx,y=b.position.y-cy;s+=q.x*y-q.y*x;c+=q.x*x+q.y*y});
+  const th=Math.atan2(s,c),C=Math.cos(th),S=Math.sin(th);
+  all.forEach((b,i)=>{const q=i?rest(i-1):{x:0,y:0},v=b.velocity;
+    Body.setVelocity(b,{x:v.x+(cx+q.x*C-q.y*S-b.position.x)*.05+(vx-v.x)*.05,y:v.y+(cy+q.x*S+q.y*C-b.position.y)*.05+(vy-v.y)*.05})});
+  const k=clamp(A0/Math.max(area(),A0*.2)-1,-.5,3)*.008*clamp(U/120,.5,1.4);
+  ring.forEach((b,i)=>{const p=ring[(i+N-1)%N].position,n=ring[(i+1)%N].position;
+    let nx=n.y-p.y,ny=p.x-n.x;const l=Math.hypot(nx,ny)||1;
+    Body.applyForce(b,b.position,{x:nx/l*k*b.mass,y:ny/l*k*b.mass})});
+  const cap=U*.42;[core,...ring,...blocks].forEach(b=>{if(b.speed>cap)Body.setVelocity(b,Vector.mult(b.velocity,cap/b.speed))});
+}
+function hit(e){
+  for(const {bodyA,bodyB,collision} of e.pairs){
+    const s=ring.includes(bodyA)?bodyA:ring.includes(bodyB)?bodyB:null;if(!s)continue;
+    const o=s==bodyA?bodyB:bodyA,v=Vector.magnitude(Vector.sub(s.velocity,o.velocity));
+    if(v<U*.035)continue;
+    const p=collision.supports[0]||s.position;
+    if(o.goo&&o.goo.length<9){
+      const d=Vector.rotate(Vector.sub(p,o.position),-o.angle);
+      o.goo.push({x:d.x,y:d.y,r:U*(.1+Math.random()*.1),l:U*(.1+Math.random()*.3)});
+      const n=blocks.filter(b=>b.goo.length).length;
+      if(!won)$('hint').textContent=n<10?`${n} of 10 stones slimed.`:'All ten slimed. Nice throwing.';
+      if(n==10)won=true;
+    }
+    if(v>U*.07)for(let i=0;i<3&&drops.length<70;i++)drops.push({x:p.x,y:p.y,vx:(Math.random()-.5)*v*.8,vy:-Math.random()*v*.6,r:U*(.02+Math.random()*.05)});
+    squint=Math.min(14,squint+v/U*20);
+  }
+}
+
+function drawBlock(b){
+  const s=U-3,h=s/2;g.save();g.translate(b.position.x,b.position.y);g.rotate(b.angle);
+  rr(g,-h,-h,s,s,U*.1);g.fillStyle=b.tint;g.fill();g.save();g.clip();
+  g.fillStyle='#a99aca';g.beginPath();g.moveTo(-h,h);g.lineTo(-h,h*.78);g.quadraticCurveTo(h*.6,h*.86,h*.8,-h);g.lineTo(h,-h);g.lineTo(h,h);g.fill();
+  g.fillStyle='rgba(255,255,255,.75)';g.fillRect(-h,-h,s,U*.035);g.fillRect(-h,-h,U*.035,s);
+  g.strokeStyle='#8f80b8';g.lineWidth=U*.02;g.lineJoin='round';g.beginPath();
+  const m=b.seed%2?1:-1;g.moveTo(m*h,-h*.35);g.lineTo(m*h*.76,-h*.5);g.lineTo(m*h*.8,-h*.76);g.stroke();
+  g.font=`${U*.66}px "Dela Gothic One",Impact,sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';
+  g.fillStyle='#fff';g.fillText(b.ch,U*.015,U*.255);g.fillStyle='#2e2249';g.fillText(b.ch,-U*.01,U*.23);
+  if(b.goo.length){const dx=Math.sin(b.angle),dy=Math.cos(b.angle);g.lineCap='round';
+    for(const [c,k] of [[dye[2],1.18],[dye[1],1]])for(const q of b.goo){
+      g.fillStyle=g.strokeStyle=c;g.beginPath();g.arc(q.x,q.y,q.r*k,0,7);g.fill();
+      g.lineWidth=q.r*.75*k;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x+dx*(q.r+q.l),q.y+dy*(q.r+q.l));g.stroke()}}
+  g.restore();g.restore();
+}
+function drawSlime(){
+  const c=core.position,P=ring.map(b=>{const d=Vector.sub(b.position,c),l=Vector.magnitude(d)||1;return{x:b.position.x+d.x/l*PR,y:Math.min(b.position.y+d.y/l*PR,GY+1)}});
+  const lo=Math.max(...P.map(p=>p.y)),hi=Math.min(...P.map(p=>p.y)),L=Math.min(...P.map(p=>p.x)),X=Math.max(...P.map(p=>p.x));
+  const path=()=>{g.beginPath();P.forEach((p,i)=>{const n=P[(i+1)%N],mx=(p.x+n.x)/2,my=(p.y+n.y)/2;if(!i){const q=P[N-1];g.moveTo((q.x+p.x)/2,(q.y+p.y)/2)}g.quadraticCurveTo(p.x,p.y,mx,my)});g.closePath()};
+  const w=X-L,h=lo-hi;
+  g.fillStyle='rgba(31,22,51,.35)';g.beginPath();g.ellipse(c.x,GY+4,w*.5*clamp(1-(GY-lo)/H,.2,1),5,0,0,7);g.fill();
+  path();g.fillStyle=dye[1];g.fill();g.save();g.clip();
+  g.fillStyle=dye[2];g.beginPath();g.rect(L-9,hi-9,w+18,h+18);g.moveTo(L+w,hi+h*.4);g.ellipse(L+w*.44,hi+h*.40,w*.56,h*.54,0,0,7,true);g.fill('evenodd');
+  g.fillStyle=dye[3];[[.72,.72,.05],[.3,.8,.035],[.82,.5,.028],[.56,.86,.025]].forEach(([x,y,r])=>{g.beginPath();g.arc(L+w*x,hi+h*y+(calm?0:Math.sin(t*.03+x*20)*h*.015),R*r*2,0,7);g.fill()});
+  g.lineCap='round';g.strokeStyle='#fff';g.lineWidth=R*.12;g.beginPath();g.ellipse(L+w*.5,hi+h*.52,w*.39,h*.41,0,Math.PI*1.12,Math.PI*1.33);g.stroke();
+  g.beginPath();g.ellipse(L+w*.5,hi+h*.52,w*.39,h*.41,0,Math.PI*1.41,Math.PI*1.42);g.stroke();
+  g.restore();
+  // face
+  const v=core.velocity,to=grab||look||{x:c.x+U*2,y:c.y},a=Math.atan2(to.y-c.y,to.x-c.x),d=clamp(Math.hypot(to.x-c.x,to.y-c.y)/U,0,1);
+  const fx=c.x+Math.cos(a)*d*R*.1,fy=c.y-R*.05+Math.sin(a)*d*R*.08,er=R*.19;
+  const shut=blink>0||squint>5;
+  for(const s of [-1,1]){const ex=fx+s*R*.29;
+    if(shut){g.strokeStyle='#1f1633';g.lineWidth=R*.07;g.beginPath();
+      if(squint>5){g.moveTo(ex+s*er*.6,fy-er*.6);g.lineTo(ex-s*er*.4,fy);g.lineTo(ex+s*er*.6,fy+er*.6)}else{g.moveTo(ex-er*.7,fy);g.lineTo(ex+er*.7,fy)}g.stroke();continue}
+    g.fillStyle='#fff';g.beginPath();g.ellipse(ex,fy,er,er*1.15,0,0,7);g.fill();
+    g.fillStyle='#1f1633';g.beginPath();g.arc(ex+Math.cos(a)*er*.36*d,fy+Math.sin(a)*er*.4*d,er*.62,0,7);g.fill();
+    g.fillStyle='#fff';g.beginPath();g.arc(ex+Math.cos(a)*er*.36*d-er*.2,fy+Math.sin(a)*er*.4*d-er*.24,er*.2,0,7);g.fill()}
+  const open=clamp(Math.hypot(v.x,v.y)/(U*.12),0,1),my=fy+R*.32;
+  if(open>.25||grab?.b==core){const o=Math.max(open,.5);g.fillStyle='#1f1633';g.beginPath();g.ellipse(fx,my,R*.11,R*.17*o,0,0,7);g.fill()}
+  else{g.strokeStyle='#1f1633';g.lineWidth=R*.06;g.beginPath();g.arc(fx,my-R*.1,R*.14,.35,Math.PI-.35);g.stroke()}
+}
+function draw(){
+  g.drawImage(back,0,0,W,H);blocks.forEach(drawBlock);
+  g.fillStyle=dye[1];drops.forEach(d=>{g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill()});
+  drawSlime();
+}
+function step(){
+  t++;if(!calm&&t%230==0)blink=8;blink--;squint=Math.max(0,squint-.5);
+  Engine.update(eng,1000/60);
+  // nothing may be squeezed out of the scene
+  for(const [list,m] of [[ring,PR],[[core],R*.45],[blocks,U*.45]])for(const b of list){
+    const {x,y}=b.position,nx=clamp(x,m,W-m),ny=Math.min(y,GY-m);
+    if(nx!=x||ny!=y){const v={x:nx!=x?0:b.velocity.x,y:ny!=y?0:b.velocity.y};Body.setPosition(b,{x:nx,y:ny});Body.setVelocity(b,v)}}
+  drops=drops.filter(d=>{d.vy+=U*.004;d.x+=d.vx;d.y+=d.vy;return d.y<GY});
+  if(!Number.isFinite(core.position.x+core.position.y))build();
+}
+let last=0,acc=0,vis=true;
+function frame(n){if(!vis)return;acc=Math.min(acc+n-last,60);last=n;while(acc>=16.6){step();acc-=16.667}draw();requestAnimationFrame(frame)}
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!vis){vis=true;last=performance.now();requestAnimationFrame(frame)}vis=on}).observe(hero);
+
+/* ---------- input ---------- */
+const at=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+const onSlime=p=>Math.hypot(p.x-core.position.x,p.y-core.position.y)<R*1.25;
+const hop=dx=>{if(t-hopAt<18||t-touched>6)return;hopAt=t;[core,...ring].forEach(b=>Body.setVelocity(b,{x:dx*U*.085,y:-U*.15}))};
+cv.addEventListener('touchstart',e=>{if(onSlime(at(e.touches[0])))e.preventDefault()},{passive:false});
+cv.onpointerdown=e=>{const p=at(e);
+  const b=onSlime(p)?core:e.pointerType=='mouse'&&Matter.Query.point(blocks,p)[0];
+  if(!b){if(e.pointerType=='mouse')hop(Math.sign(p.x-core.position.x));return}
+  grab=Constraint.create({pointA:{...p},bodyB:b,pointB:b==core?{x:0,y:0}:Vector.sub(p,b.position),length:0,stiffness:b==core?.12:.06,damping:.1});
+  Object.assign(grab,p,{b});Composite.add(eng.world,grab);cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'};
+addEventListener('pointermove',e=>{const p=at(e);look=p;if(grab){p.y=Math.min(p.y,GY-R*.4);p.x=clamp(p.x,R*.5,W-R*.5);Object.assign(grab,p);grab.pointA.x=p.x;grab.pointA.y=p.y}
+  else if(e.target==cv)cv.style.cursor=onSlime(p)||Matter.Query.point(blocks,p).length?'grab':'default'});
+const drop=()=>{if(!grab)return;Composite.remove(eng.world,grab);
+  if(grab.b==core)ring.forEach(b=>Body.setVelocity(b,Vector.add(Vector.mult(b.velocity,.5),Vector.mult(core.velocity,.5))));
+  grab=null;cv.style.cursor=''};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+cv.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:0,' ':0}[e.key];if(d!==undefined){e.preventDefault();hop(d)}};
+$('restack').onclick=build;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(hero.clientWidth!=W||Math.abs(hero.clientHeight-H)>120)build()},150)});
+
+build();last=performance.now();requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
