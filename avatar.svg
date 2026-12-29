@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5f45c4"/><stop offset="1" stop-color="#a48bf0"/></linearGradient>
+<clipPath id="body"><path id="b" d="M256 92C362 92 424 172 424 270C424 318 420 340 414 352V392A21 21 0 0 1 372 392V376A17 17 0 0 0 338 376V426A23 23 0 0 1 292 426V384A17 17 0 0 0 258 384V400A20 20 0 0 1 218 400V380A17 17 0 0 0 184 380V440A22 22 0 0 1 140 440V372A15 15 0 0 0 110 366C94 350 88 318 88 270C88 172 150 92 256 92Z"/></clipPath></defs>
+<rect width="512" height="512" fill="url(#sky)"/>
+<circle cx="256" cy="236" r="222" fill="#b8a4f6"/><circle cx="256" cy="236" r="194" fill="#f1ebff"/>
+<path d="M66 372Q66 346 92 346H420Q446 346 446 372V512H66Z" fill="#d6cdec"/>
+<path d="M446 372V512H66V494Q330 500 400 346H420Q446 346 446 372Z" fill="#a99aca"/>
+<path d="M66 446L92 456L88 480M446 420L424 432L430 456L412 468" fill="none" stroke="#8372b0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#b" y="11" fill="#6f60a0" opacity=".6"/>
+<use href="#b" style="fill:var(--slime,#c8f135)"/>
+<g clip-path="url(#body)"><path style="fill:var(--slime-d,#8fc01a)" fill-rule="evenodd" d="M0 0H512V512H0ZM-20 262A204 300 0 1 0 388 262A204 300 0 1 0 -20 262Z"/><path style="stroke:var(--slime-d,#8fc01a)" stroke-width="18" stroke-linecap="round" d="M174 392V480M250 398V430M329 394V470"/>
+<g fill="#fff" opacity=".55"><circle cx="352" cy="318" r="15"/><circle cx="142" cy="316" r="11"/><circle cx="378" cy="220" r="9"/></g></g>
+<path d="M126 216Q140 152 196 128" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><circle cx="228" cy="118" r="10" fill="#fff"/>
+<ellipse cx="196" cy="234" rx="42" ry="48" fill="#fff"/><ellipse cx="316" cy="234" rx="42" ry="48" fill="#fff"/>
+<circle cx="204" cy="240" r="27" fill="#1f1633"/><circle cx="308" cy="240" r="27" fill="#1f1633"/>
+<circle cx="195" cy="229" r="9" fill="#fff"/><circle cx="299" cy="229" r="9" fill="#fff"/>
+<path d="M216 292H296Q292 338 256 338T216 292Z" fill="#1f1633" stroke="#1f1633" stroke-width="8" stroke-linejoin="round"/>
+<path d="M234 326Q256 306 278 326Q268 336 256 336T234 326Z" fill="#ff8fcf"/>
+</svg>

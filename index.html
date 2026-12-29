@@ -8,7 +8,9 @@
 <meta property="og:title" content="SlimeStone">
 <meta property="og:description" content="Throw the slime, knock down the name, see the repos.">
 <meta name="theme-color" content="#7a60da">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Crect width='7' height='7' rx='1.4' fill='%231f1633'/%3E%3Cpath fill='%23c8f135' d='M2 1h3v2H2zM1 3h1v1H1zM5 3h1v1H5zM3 3h1v2H3zM1 5h2v1H1zM4 5h2v1H4z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="avatar.svg">
+<link rel="apple-touch-icon" href="avatar.png">
+<meta property="og:image" content="https://slimestone.github.io/avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -47,7 +49,7 @@ button{font:700 16px Figtree,system-ui,sans-serif;cursor:pointer;border:0;min-he
 
 /* who */
 .who .in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
-.who svg{width:100%;display:block}
+.who svg{width:100%;display:block;border-radius:50%}
 .who p{font-size:clamp(18px,1.7vw,21px);margin-top:18px;color:#d9d0ee}
 .go{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;padding:0 24px;border-radius:14px;background:var(--slime);color:var(--ink);font-weight:700;text-decoration:none}
 .go:hover{filter:brightness(1.08)}
@@ -93,13 +95,26 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24p
 
 <main>
 <section class="band who"><div class="in">
-  <svg viewBox="0 0 320 340" role="img" aria-label="SlimeStone's GitHub identicon carved into a stone tablet">
-    <path d="M30 34Q34 12 60 12L262 6Q292 6 296 34L310 296Q310 326 280 328L44 334Q14 334 14 304Z" fill="#8f80b8"/>
-    <path d="M30 28Q34 6 60 6L258 2Q286 2 290 30L300 282Q300 308 274 310L44 316Q18 316 18 290Z" fill="#d6cdec"/>
-    <path d="M290 30L300 282Q300 308 274 310L44 316Q18 316 18 290L19 270Q150 300 230 240Q290 180 290 30Z" fill="#bdb0dc"/>
-    <path d="M22 200L52 214L46 236L72 252M292 92L266 100L258 84" fill="none" stroke="#8f80b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-    <g id="rune"></g>
-  </svg>
+  <svg role="img" aria-label="A happy slime dripping over a stone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="av-sky" x2="0" y2="1"><stop stop-color="#5f45c4"/><stop offset="1" stop-color="#a48bf0"/></linearGradient>
+<clipPath id="av-body"><path id="av-b" d="M256 92C362 92 424 172 424 270C424 318 420 340 414 352V392A21 21 0 0 1 372 392V376A17 17 0 0 0 338 376V426A23 23 0 0 1 292 426V384A17 17 0 0 0 258 384V400A20 20 0 0 1 218 400V380A17 17 0 0 0 184 380V440A22 22 0 0 1 140 440V372A15 15 0 0 0 110 366C94 350 88 318 88 270C88 172 150 92 256 92Z"/></clipPath></defs>
+<rect width="512" height="512" fill="url(#av-sky)"/>
+<circle cx="256" cy="236" r="222" fill="#b8a4f6"/><circle cx="256" cy="236" r="194" fill="#f1ebff"/>
+<path d="M66 372Q66 346 92 346H420Q446 346 446 372V512H66Z" fill="#d6cdec"/>
+<path d="M446 372V512H66V494Q330 500 400 346H420Q446 346 446 372Z" fill="#a99aca"/>
+<path d="M66 446L92 456L88 480M446 420L424 432L430 456L412 468" fill="none" stroke="#8372b0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#av-b" y="11" fill="#6f60a0" opacity=".6"/>
+<use href="#av-b" style="fill:var(--slime,#c8f135)"/>
+<g clip-path="url(#av-body)"><path style="fill:var(--slime-d,#8fc01a)" fill-rule="evenodd" d="M0 0H512V512H0ZM-20 262A204 300 0 1 0 388 262A204 300 0 1 0 -20 262Z"/><path style="stroke:var(--slime-d,#8fc01a)" stroke-width="18" stroke-linecap="round" d="M174 392V480M250 398V430M329 394V470"/>
+<g fill="#fff" opacity=".55"><circle cx="352" cy="318" r="15"/><circle cx="142" cy="316" r="11"/><circle cx="378" cy="220" r="9"/></g></g>
+<path d="M126 216Q140 152 196 128" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><circle cx="228" cy="118" r="10" fill="#fff"/>
+<ellipse cx="196" cy="234" rx="42" ry="48" fill="#fff"/><ellipse cx="316" cy="234" rx="42" ry="48" fill="#fff"/>
+<circle cx="204" cy="240" r="27" fill="#1f1633"/><circle cx="308" cy="240" r="27" fill="#1f1633"/>
+<circle cx="195" cy="229" r="9" fill="#fff"/><circle cx="299" cy="229" r="9" fill="#fff"/>
+<path d="M216 292H296Q292 338 256 338T216 292Z" fill="#1f1633" stroke="#1f1633" stroke-width="8" stroke-linejoin="round"/>
+<path d="M234 326Q256 306 278 326Q268 336 256 336T234 326Z" fill="#ff8fcf"/>
+</svg>
+
   <div>
     <h2 id="name">Patel Shlok Hasmukhkumar</h2>
     <p id="bio" hidden></p>
@@ -129,13 +144,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24p
 <script>
 {
 const $=id=>document.getElementById(id), USER='SlimeStone';
-const RUNE=['01110','01110','10101','00100','11011'];   // the GitHub identicon
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-/* ---------- identicon tablet ---------- */
-$('rune').innerHTML=RUNE.map((r,y)=>[...r].map((c,x)=>c=='1'?
- `<rect x="${64+x*38}" y="${64+y*38}" width="39" height="39" fill="#fff"/>`:'').join('')).join('')+
- RUNE.map((r,y)=>[...r].map((c,x)=>c=='1'?`<rect x="${61+x*38}" y="${61+y*38}" width="39" height="39" fill="#5b43b4"/>`:'').join('')).join('');
 
 /* ---------- live GitHub data ---------- */
 const get=async p=>{
@@ -184,13 +193,15 @@ function backdrop(dpr){
   back=document.createElement('canvas');back.width=W*dpr;back.height=H*dpr;
   const c=back.getContext('2d');c.scale(dpr,dpr);
   const s=c.createLinearGradient(0,0,0,GY);s.addColorStop(0,'#6d52d0');s.addColorStop(1,'#a48bf0');c.fillStyle=s;c.fillRect(0,0,W,H);
-  // moon, cratered with the identicon
+  // moon, cratered with the slime's face
   const wide=W>=900,mr=wide?Math.min(GY*.34,W*.2):Math.min(W*.37,GY*.33),mx=wide?W*.25:W*.5,my=wide?GY*.42:GY*.38;
   c.fillStyle='#b8a4f6';c.beginPath();c.arc(mx,my,mr*1.13,0,7);c.fill();
   c.save();c.beginPath();c.arc(mx,my,mr,0,7);c.fillStyle='#f1ebff';c.fill();c.clip();
   c.fillStyle='#d9cdf8';c.beginPath();c.arc(mx,my,mr*1.5,0,Math.PI*2);c.moveTo(mx+mr*.86,my-mr*.2);c.arc(mx-mr*.24,my-mr*.2,mr*1.1,0,Math.PI*2,true);c.fill("evenodd");
-  const q=mr*.24;c.translate(mx-q*2.5,my-q*2.5);
-  RUNE.forEach((r,y)=>[...r].forEach((v,x)=>{if(v=='1'){c.fillStyle='#fff';rr(c,x*q+q*.12,y*q+q*.12,q*.92,q*.92,q*.2);c.fill();c.fillStyle='#bba8ee';rr(c,x*q+q*.04,y*q+q*.04,q*.92,q*.92,q*.2);c.fill()}}));
+  for(const [col,o] of [['#fff',mr*.025],['#bba8ee',0]]){
+    c.fillStyle=c.strokeStyle=col;c.lineWidth=mr*.12;c.lineCap='round';
+    for(const s of [-1,1]){c.beginPath();c.ellipse(mx+s*mr*.3+o,my-mr*.22+o,mr*.13,mr*.18,0,0,7);c.fill()}
+    c.beginPath();c.arc(mx+o,my-mr*.02+o,mr*.3,.35,Math.PI-.35);c.stroke()}
   c.restore();
   // ridges, far to near
   [['#977de8',.60,.13,2.1,.4],['#694dc6',.76,.10,3.1,2.2],['#48349a',.89,.07,4.3,4.4]].forEach(([col,base,amp,f,ph])=>{
